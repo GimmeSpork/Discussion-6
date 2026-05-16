@@ -1,80 +1,57 @@
-// ------------- FILE HEADER -------------
-// Author ✅: 
-// Assignment ✅:
-// Date ✅:
-// Citations: 
-
-
-// ------------- ZYBOOKS SCORES -------------
-// Chapter ✅: 
-// Participation ✅: 
-// Challenge ✅:
-// Labs ✅:
-
-
-// ------------- DISCORD POSTS -------------
-// https://discord.com/invite/URYKKf8YHm
-// Count ✅:
-// Links (Optional): 
-
-
-// ------------- DESIGN DOCUMENT -------------
-// A. INPUT ✅: 
-// B. OUTPUT ✅:
-// C. CALCULATIONS ✅:
-// D. LOGIC and ALGORITHMS ✅:
-//    (Optional) flow chart link or file name: 
-
-
-// ------------- TESTING -------------
-// PASS ALL GIVEN SAMPLE RUN TESTS ✅: 
-// (Optional) Additional tests count:   
-
-
-// ------------- CODE -------------
+/******************************************************************************
+# Author:           Lucy Price & Andy Joy
+# Assignment:       Discussion 5 - Fun With Statistics
+# Date:             May 9, 2026
+# Description:      This program will take a number of integers from user
+#                   depending on how many numbers they choose to input. It will
+#                   then calculate and output the minimum, maximum, sum and 
+#                   average numbers.
+# Input:            userInput and numCount as integers.
+# Output:           average as double, sum, max and min as integers.
+# Sources:          Discussion 5 resources, and zybooks chapter 5.
+#******************************************************************************/
 #include <iostream>
-
+#include <string>
 using namespace std;
 
-// Function prototypes (if any)
-
-
 // Main function
-// https://en.cppreference.com/w/cpp/language/main_function.html
-int main(int argc, char* argv[]) {
-  cout << "Hello, World!" << endl;
-  return 0;
+int main() {
+
+//Declare variables
+string userString;
+string temp;
+int i = 0;
+int j = 0;
+
+//welcome message
+cout << "Welcome to the Palindrome Program!" << endl;
+
+//get user input string
+cout << "\nPlease enter a word or phrase: ";
+getline(cin, userString);
+
+//assignm temp with userString
+temp = userString;
+
+//j is reverse userstring
+j = userString.length() - 1;
+
+//start of while loop
+while(i < j) {
+  swap(userString[i], userString[j]);
+  i++;
+  j--;
 }
 
-// Function implementations (if any)
+//if statement for output
+if (temp == userString) {
+  cout << userString << " is a palindrome!" << endl;
+}
+else {
+  cout << userString << " is not a palindrome!" << endl;
+}
 
-
-// ------------- DESIGN -------------
-/* 
-Program Name:
-
-Program Description:
-
-Design:
-A. INPUT
-Define the input variables including name data type. 
-
-B. OUTPUT
-Define the output variables including data types. 
-
-C. CALCULATIONS
-Describe calculations used by algorithms in step D.  
-List all formulas. 
-If there are no calculations needed, state there are no calculations.
-
-D. LOGIC and ALGORITHMS
-Design the logic of your program using pseudocode or flowcharts. 
-Use conditionals, loops, functions or array constructs.
-List the steps in transforming inputs into outputs. 
-https://github.com/Glen-Sasek-PCC-Instructor/2025-06-22/blob/main/Pseudocode-Reference.txt
-
-
-SAMPLE RUNS
-Copy from assignment document.
-
-*/
+//goodbye message
+cout << "\nThank you for using this program!" << endl;
+  return 0;
+}
