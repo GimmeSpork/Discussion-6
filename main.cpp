@@ -12,46 +12,50 @@
 #******************************************************************************/
 #include <iostream>
 #include <string>
+#include<iomanip>
 using namespace std;
 
 // Main function
 int main() {
 
 //Declare variables
-string userString;
-string temp;
-int i = 0;
-int j = 0;
+  string userString;
+  string temp;
+  int i = 0;
+  int j = 0;
 
-//welcome message
-cout << "Welcome to the Palindrome Program!" << endl;
+  //welcome message
+  cout << "Welcome to the Palindrome Program!" << endl;
 
-//get user input string
-cout << "\nPlease enter a word or phrase: ";
-getline(cin, userString);
+  //get user input string
+  cout << "\nPlease enter a word or phrase: ";
+  getline(cin, userString);
+  
 
-//assignm temp with userString
-temp = userString;
 
-//j is reverse userstring
-j = userString.length() - 1;
+  //assignm temp with userString
+  temp = userString;
 
-//start of while loop
-while(i < j) {
-  swap(userString[i], userString[j]);
-  i++;
-  j--;
-}
+  //j is reverse userstring
+  j = userString.length() - 1;
 
-//if statement for output
-if (temp == userString) {
-  cout << userString << " is a palindrome!" << endl;
-}
-else {
-  cout << userString << " is not a palindrome!" << endl;
-}
+  //start of while loop
+  while(i < j) {
+    swap(userString[i], userString[j]);
+    i++;
+    j--;
+  }
 
-//goodbye message
-cout << "\nThank you for using this program!" << endl;
+  //if statement for output
+  if (temp == userString) {
+    cout << userString << " is a palindrome!" << endl;
+  }
+  else {
+    cout << userString << " is not a palindrome!" << endl;
+  }
+
+  //goodbye message
+  cout << "\nThank you for using this program!" << endl;
+
   return 0;
 }
