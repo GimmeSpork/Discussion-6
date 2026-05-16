@@ -12,7 +12,6 @@
 #******************************************************************************/
 #include <iostream>
 #include <string>
-#include<iomanip>
 using namespace std;
 
 // Main function
@@ -21,8 +20,7 @@ int main() {
 //Declare variables
   string userString;
   string temp;
-  int i = 0;
-  int j = 0;
+  bool palindrome = true;
 
   //welcome message
   cout << "Welcome to the Palindrome Program!" << endl;
@@ -30,28 +28,28 @@ int main() {
   //get user input string
   cout << "\nPlease enter a word or phrase: ";
   getline(cin, userString);
-  
 
-
-  //assignm temp with userString
   temp = userString;
+  
+  string clean = "";
+  for (char c : userString) {
+    if(isblank(c)) {
+      
+    } else {
+        clean.push_back(tolower(c));
+    }
+  }
 
-  //j is reverse userstring
-  j = userString.length() - 1;
-
-  //start of while loop
-  while(i < j) {
-    swap(userString[i], userString[j]);
-    i++;
-    j--;
+  for(int i = 0; palindrome && i < clean.size()/2; i++) {
+    palindrome = clean[i] == clean[clean.size()-(i + 1)];
   }
 
   //if statement for output
-  if (temp == userString) {
-    cout << userString << " is a palindrome!" << endl;
+  if (palindrome) {
+    cout << temp << " is a palindrome!" << endl;
   }
   else {
-    cout << userString << " is not a palindrome!" << endl;
+    cout << temp << " is not a palindrome!" << endl;
   }
 
   //goodbye message
