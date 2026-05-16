@@ -19,7 +19,6 @@ int main() {
 
 //Declare variables
   string userString;
-  string temp;
   bool palindrome = true;
 
   //welcome message
@@ -29,27 +28,26 @@ int main() {
   cout << "\nPlease enter a word or phrase: ";
   getline(cin, userString);
 
-  temp = userString;
   
   string clean = "";
   for (char c : userString) {
-    if(isblank(c)) {
-      
+    if (isblank(c)) {
+
     } else {
         clean.push_back(tolower(c));
     }
   }
 
-  for(int i = 0; palindrome && i < clean.size()/2; i++) {
+  for (int i = 0; palindrome && i < clean.size()/2; i++) {
     palindrome = clean[i] == clean[clean.size()-(i + 1)];
   }
 
   //if statement for output
   if (palindrome) {
-    cout << temp << " is a palindrome!" << endl;
+    cout << userString << " is a palindrome!" << endl;
   }
   else {
-    cout << temp << " is not a palindrome!" << endl;
+    cout << userString << " is not a palindrome!" << endl;
   }
 
   //goodbye message
